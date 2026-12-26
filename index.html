@@ -442,7 +442,7 @@ function renderSlots(){
   let freeTotal = 0;
 
   for(let h=from; h<to; h++){
-    const taken = seededBusy(k, selCourt, h) || isTakenByUser(s, selCourt, h);
+    const taken = seededBusy(k, selCourt, h) || isTakenByUser(s, k, selCourt, h);
     const past = isToday && h <= now.getHours();
     const el = document.createElement('div');
     el.className = 'slot' + (taken ? ' taken' : '') + (past && !taken ? ' past' : '');
