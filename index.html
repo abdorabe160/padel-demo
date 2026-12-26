@@ -245,9 +245,9 @@
     <h1>احجز ملعبك <em>في ثانية</em></h1>
     <p>اختار اليوم والملعب والساعة، والحجز يتثبت فورًا.</p>
     <div class="facts">
-      <span class="fact"><i>●</i> 5 ملاعب</span>
       <span class="fact"><i>●</i> من 7 صباحًا</span>
       <span class="fact"><i>●</i> تأكيد فوري</span>
+      <span class="fact"><i>●</i> حجز باسم ورقم</span>
     </div>
   </section>
 
@@ -327,13 +327,12 @@ const CLUB = {
   courts: 5,
   phone: '01503663696',
   wa: '201503663696',
-  // ساعات العمل من بيانات الكلوب المتاحة: 7ص–11م الأحد للخميس، 10ص–11م الجمعة والسبت
-  hoursByDow: {0:[7,23], 1:[7,23], 2:[7,23], 3:[7,23], 4:[7,23], 5:[10,23], 6:[10,23]},
-  pricePerHour: null,          // مش منشور من الكلوب
+  hoursByDow: {0:[7,23],1:[7,23],2:[7,23],3:[7,23],4:[7,23],5:[10,23],6:[10,23]},
+  pricePerHour: null,
   priceNote: 'يتأكد من الكلوب'
 };
 
-const KEY = 'hit_padel_bookings_v1';
+const KEY = 'bookings_hit_v1';
 const DAY_NAMES = ['الأحد','الاتنين','التلات','الأربع','الخميس','الجمعة','السبت'];
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const AR_D = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
@@ -594,7 +593,7 @@ $('mineList').addEventListener('click', e=>{
 /* مزامنة بين التابات: لو حد حجز نفس الموعد في تاب تاني، الشبكة تتحدث فورًا */
 function broadcast(){ try{ bc && bc.postMessage('sync'); }catch(e){} }
 let bc = null;
-try{ bc = new BroadcastChannel('hit_padel'); bc.onmessage = () => renderAll(); }catch(e){}
+try{ bc = new BroadcastChannel('bookings_hit'); bc.onmessage = () => renderAll(); }catch(e){}
 window.addEventListener('storage', e=>{ if(e.key === KEY) renderAll(); });
 
 renderAll();
